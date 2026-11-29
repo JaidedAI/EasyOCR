@@ -760,7 +760,7 @@ def reformat_input(image):
             img = cv2.cvtColor(img, cv2.COLOR_RGB2BGR)
             img_cv_grey = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
     elif type(image) == JpegImagePlugin.JpegImageFile:
-        image_array = np.array(image)
+        image_array = np.array(image.convert('RGB'))
         img = cv2.cvtColor(image_array, cv2.COLOR_RGB2BGR)
         img_cv_grey = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
     else:
