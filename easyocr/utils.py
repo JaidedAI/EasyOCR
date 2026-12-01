@@ -5,7 +5,7 @@ import pickle
 import numpy as np
 import math
 import cv2
-from PIL import Image, JpegImagePlugin
+from PIL import Image, ImageOps, JpegImagePlugin, UnidentifiedImageError
 from scipy import ndimage
 import hashlib
 import sys, os
@@ -729,16 +729,30 @@ def printProgressBar(prefix='', suffix='', decimals=1, length=100, fill='█'):
 
     return progress_hook
 
+def _read_image_file(path):
+    gray = cv2.imread(path, cv2.IMREAD_GRAYSCALE)
+    try:
+        jpeg = Image.open(path, formats=["JPEG"])
+    except UnidentifiedImageError:
+        return loadImage(path), gray
+
+    with jpeg:
+        # OpenCV applies JPEG orientation when decoding the recognition image.
+        if jpeg.getexif().get(274, 1) in range(2, 9):
+            return np.array(ImageOps.exif_transpose(jpeg).convert("RGB")), gray
+    return loadImage(path), gray
+
+
 def reformat_input(image):
     if type(image) == str:
         if image.startswith('http://') or image.startswith('https://'):
             tmp, _ = urlretrieve(image , reporthook=printProgressBar(prefix = 'Progress:', suffix = 'Complete', length = 50))
-            img_cv_grey = cv2.imread(tmp, cv2.IMREAD_GRAYSCALE)
-            os.remove(tmp)
+            try:
+                img, img_cv_grey = _read_image_file(tmp)
+            finally:
+                os.remove(tmp)
         else:
-            img_cv_grey = cv2.imread(image, cv2.IMREAD_GRAYSCALE)
-            image = os.path.expanduser(image)
-        img = loadImage(image)  # can accept URL
+            img, img_cv_grey = _read_image_file(os.path.expanduser(image))
     elif type(image) == bytes:
         nparr = np.frombuffer(image, np.uint8)
         img = cv2.imdecode(nparr, cv2.IMREAD_COLOR)
