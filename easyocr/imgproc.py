@@ -46,7 +46,7 @@ def resize_aspect_ratio(img, square_size, interpolation, mag_ratio=1):
     
     ratio = target_size / max(height, width)    
 
-    target_h, target_w = int(height * ratio), int(width * ratio)
+    target_h, target_w = max(1, int(height * ratio)), max(1, int(width * ratio))
     proc = cv2.resize(img, (target_w, target_h), interpolation = interpolation)
 
 
