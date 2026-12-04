@@ -669,8 +669,8 @@ def get_paragraph(raw_result, x_ths=1, y_ths=0.5, mode = 'ltr'):
             max_gy = max([box[4] for box in current_box_group]) + y_ths*mean_height
             add_box = False
             for box in box_group0:
-                same_horizontal_level = (min_gx<=box[1]<=max_gx) or (min_gx<=box[2]<=max_gx)
-                same_vertical_level = (min_gy<=box[3]<=max_gy) or (min_gy<=box[4]<=max_gy)
+                same_horizontal_level = max(box[1], min_gx) <= min(box[2], max_gx)
+                same_vertical_level = max(box[3], min_gy) <= min(box[4], max_gy)
                 if same_horizontal_level and same_vertical_level:
                     box[7] = current_group
                     add_box = True
