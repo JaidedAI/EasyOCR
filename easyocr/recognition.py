@@ -11,7 +11,10 @@ from .utils import CTCLabelConverter
 import math
 
 def custom_mean(x):
-    return x.prod()**(2.0/np.sqrt(len(x)))
+    if np.any(x == 0):
+        return 0.0
+    # Avoid underflow in the product before applying the fractional exponent.
+    return np.exp(np.log(x.astype(np.float64)).sum() * (2.0 / np.sqrt(len(x))))
 
 def contrast_grey(img):
     high = np.percentile(img, 90)
