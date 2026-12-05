@@ -110,7 +110,7 @@ def recognizer_predict(model, converter, test_loader, batch_max_length,\
 
             preds = model(image, text_for_pred)
 
-            # Select max probabilty (greedy decoding) then decode index to character
+            # Select max probability (greedy decoding) then decode index to character
             preds_size = torch.IntTensor([preds.size(1)] * batch_size)
 
             ######## filter ignore_char, rebalance
@@ -122,7 +122,7 @@ def recognizer_predict(model, converter, test_loader, batch_max_length,\
             preds_prob = torch.from_numpy(preds_prob).float().to(device)
 
             if decoder == 'greedy':
-                # Select max probabilty (greedy decoding) then decode index to character
+                # Select max probability (greedy decoding) then decode index to character
                 _, preds_index = preds_prob.max(2)
                 preds_index = preds_index.view(-1)
                 preds_str = converter.decode_greedy(preds_index.data.cpu().detach().numpy(), preds_size.data)

@@ -147,7 +147,7 @@ class DBNet:
         Raises
         ------
         RuntimeError
-            Raised when the model has not yet been contructed.
+            Raised when the model has not yet been constructed.
 
         Returns
         -------
@@ -160,7 +160,7 @@ class DBNet:
         
     def construct_model(self, config):
         '''
-        Contruct text detection model based on the configuration in .yaml file.
+        Construct text detection model based on the configuration in .yaml file.
 
         Parameters
         ----------
@@ -175,7 +175,7 @@ class DBNet:
 
     def initialize_model(self, model_config, weight_path):
         '''
-        Wrapper to initialize text detection model. This model includes contructing
+        Wrapper to initialize text detection model. This model includes constructing
         and weight loading.
 
         Parameters
@@ -283,7 +283,7 @@ class DBNet:
 
     def normalize_image(self, image):
         '''
-        Normalize image by substracting BGR mean and divided by 255
+        Normalize image by subtracting BGR mean and divided by 255
 
         Parameters
         ----------
