@@ -386,7 +386,7 @@ class CTCLabelConverter(object):
 def merge_to_free(merge_result, free_list):
     merge_result_buf, mr_buf = [], []
 
-    if not free_list:
+    if not free_list or len(merge_result) == len(free_list):
         return merge_result
 
     free_list_buf = merge_result[-len(free_list):]
@@ -407,13 +407,13 @@ def merge_to_free(merge_result, free_list):
             mr_buf.append(r)
 
     for free_pos in free_list_buf:
-        y_pos = len(merge_result_buf)
-        x_pos = len(merge_result_buf[y_pos-1])
+        y_pos = len(merge_result_buf) - 1
         for i, result_pos in enumerate(merge_result_buf[1:]):
             if free_pos[0][0][1] < result_pos[0][0][0][1]:
                 y_pos = i
                 break
 
+        x_pos = len(merge_result_buf[y_pos])
         for i, result_pos in enumerate(merge_result_buf[y_pos]):
             if free_pos[0][0][0] < result_pos[0][0][0]:
                 x_pos = i
