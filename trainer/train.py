@@ -1,5 +1,4 @@
 import os
-import sys
 import time
 import random
 import torch
@@ -172,7 +171,8 @@ def train(opt, show_number = 2, amp=False):
     scaler = GradScaler()
     t1= time.time()
         
-    while(True):
+    while i < opt.num_iter:
+        i += 1
         # train part
         optimizer.zero_grad(set_to_none=True)
         
@@ -221,7 +221,7 @@ def train(opt, show_number = 2, amp=False):
         loss_avg.add(cost)
 
         # validation part
-        if (i % opt.valInterval == 0) and (i!=0):
+        if i % opt.valInterval == 0:
             print('training time: ', time.time()-t1)
             t1=time.time()
             elapsed_time = time.time() - start_time
@@ -272,11 +272,8 @@ def train(opt, show_number = 2, amp=False):
                 print('validation time: ', time.time()-t1)
                 t1=time.time()
         # save model per 1e+4 iter.
-        if (i + 1) % 1e+4 == 0:
+        if i % 10000 == 0:
             torch.save(
-                model.state_dict(), f'./saved_models/{opt.experiment_name}/iter_{i+1}.pth')
+                model.state_dict(), f'./saved_models/{opt.experiment_name}/iter_{i}.pth')
 
-        if i == opt.num_iter:
-            print('end the training')
-            sys.exit()
-        i += 1
+    print('end the training')
